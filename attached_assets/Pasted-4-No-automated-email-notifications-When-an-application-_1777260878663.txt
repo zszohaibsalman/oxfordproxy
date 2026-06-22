@@ -1,0 +1,30 @@
+4. No automated email notifications
+When an application status changes (e.g., "Conditional Letter Issued"), neither the student nor the agent receives an email. This means students have no idea their status moved unless they manually check. This is a major gap for a university portal.
+5. Students cannot download their own letters
+Admin can generate Conditional Letters, CAS Statements, and Fee Slips — but there's no mechanism for the student to receive or download them from their dashboard. The whole point of generating these is so students can use them.
+6. Agent portal is too basic
+Agents can submit students and see a status table, but there's no:
+•	Commission/earning history
+•	Ability to upload documents alongside student submissions
+•	Internal messaging with admin
+•	Notification when a submitted student's status changes
+________________________________________
+🟡 Medium Priority — Improves Quality & Completeness
+7. Admin has no data export
+There's no way to export student lists, applications, or fee data to CSV or Excel. For a university handling real enrolments, this is an operational necessity for reports, accounting, and auditing.
+8. No bulk status update for applications
+Admin can bulk soft-delete students but cannot bulk-update application statuses. Managing 50+ applications one by one is impractical.
+9. Social media links are missing
+The footer has no links to OSCT's social profiles (LinkedIn, Facebook, Twitter/X, Instagram). This is standard for every public institution.
+10. WhatsApp / live chat for visitors
+Prospective students typically want to ask quick questions before applying. A WhatsApp button or live chat widget (e.g., Tawk.to — free) would significantly improve conversions.
+11. Alumni registration form is absent
+The Alumni page exists but has no form for actual alumni to register, upload a photo, or share a testimonial. It reads as a static marketing page rather than a real network.
+12. No "Document Verified" workflow in admin
+Admin can view uploaded documents (transcripts, passports, CVs) but cannot mark individual documents as "Verified" or "Rejected" — which is a standard part of admissions processing.
+________________________________________
+🟢 Nice to Have — Polish & Growth
+13. Newsletter / mailing list signup — A simple email capture for prospective students on the homepage.
+14. Accessibility — ARIA labels and keyboard navigation should be tested across the site.
+15. Agent onboarding email — When admin approves an agent, the agent should receive an automatic welcome email with their login code and instructions.
+16. Print-friendly styles — Programme detail pages, fee pages, and offer letters should have clean print CSS.

@@ -1,0 +1,4 @@
+project_id = "fneccmjfqfsogcmjtnop"
+
+[functions.send-zepto-welcome]
+verify_jwt = false

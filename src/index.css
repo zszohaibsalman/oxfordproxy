@@ -1,0 +1,439 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 28% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 17%;
+
+    --primary: 152 69% 31%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 215 28% 17%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 215 28% 17%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 152 69% 31%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 215 28% 10%;
+    --sidebar-foreground: 210 17% 70%;
+    --sidebar-primary: 152 69% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 20% 16%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 215 20% 16%;
+    --sidebar-ring: 152 69% 50%;
+
+    /* Custom tokens */
+    --emerald: 152 69% 31%;
+    --emerald-light: 152 69% 95%;
+    --emerald-hover: 152 69% 26%;
+    --slate-dark: 215 28% 10%;
+    --slate-950: 222 47% 5%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 5%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 5%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 152 69% 50%;
+    --primary-foreground: 215 28% 10%;
+
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 152 69% 50%;
+
+    --sidebar-background: 215 28% 8%;
+    --sidebar-foreground: 210 17% 70%;
+    --sidebar-primary: 152 69% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 20% 14%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 215 20% 14%;
+    --sidebar-ring: 152 69% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Visible focus ring for keyboard navigation only — not on mouse click */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring rounded-sm;
+  }
+
+  /* Skip-to-content link — visually hidden until focused */
+  .skip-link {
+    @apply absolute -top-full left-2 z-[9999] bg-primary text-primary-foreground text-sm font-bold px-4 py-2 rounded-b-md transition-all focus:top-0;
+  }
+}
+
+@layer utilities {
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+  .animate-marquee {
+    display: inline-block;
+    animation: marquee 35s linear infinite;
+    padding-left: 100%;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slideUp {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slideDown {
+    animation: slideDown 0.3s ease-out forwards;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .card-3d {
+    box-shadow: 0 2px 0 0 rgba(0,0,0,0.08), 0 4px 8px -2px rgba(0,0,0,0.06), 0 1px 2px 0 rgba(0,0,0,0.04);
+    border-width: 1.5px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-3d:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 0 rgba(0,0,0,0.06), 0 8px 16px -4px rgba(0,0,0,0.1), 0 2px 4px 0 rgba(0,0,0,0.06);
+  }
+}
+
+/* ─── Print Styles ─────────────────────────────────────────────────────────── */
+@media print {
+
+  /* Page setup */
+  @page {
+    margin: 18mm 16mm;
+    size: A4 portrait;
+  }
+
+  /* Preserve background colours (badges, status pills, coloured cards) */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ── Global resets for print ── */
+  body {
+    background: #fff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Remove all animations, transitions, and box-shadows in print */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* ── Layout: undo the flex/overflow/height constraints ── */
+  /* Root wrapper */
+  .h-screen.bg-muted.font-sans {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #fff !important;
+  }
+
+  /* Sidebar — hide entirely */
+  #sidebar-nav {
+    display: none !important;
+  }
+
+  /* Main — full width, no scroll constraints */
+  #main-content {
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  /* Scrollable content area — let it expand naturally */
+  #main-content > div.flex-1.overflow-y-auto {
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  /* ── UI chrome — hide ── */
+  /* Skip link */
+  .skip-link { display: none !important; }
+
+  /* Mobile menu overlay */
+  .fixed.inset-0.z-40 { display: none !important; }
+
+  /* Top utility bar */
+  #main-content > div:first-child.hidden { display: none !important; }
+
+  /* News ticker */
+  [class*="animate-marquee"],
+  [class*="marquee"] { display: none !important; }
+
+  /* Header (search, notifications, hamburger) */
+  #main-content > header { display: none !important; }
+
+  /* Back-to-program banner */
+  [class*="BackToProgramBanner"],
+  [data-print-hide] { display: none !important; }
+
+  /* Footer social icons row — keep copyright, hide icon cluster */
+  footer [aria-label="Instagram"],
+  footer [aria-label="Facebook"],
+  footer [aria-label="X / Twitter"],
+  footer [aria-label="LinkedIn"],
+  footer [aria-label="WhatsApp"],
+  footer [aria-label="TikTok"],
+  footer [aria-label="YouTube"],
+  footer [aria-label="Telegram"],
+  footer [aria-label="Location"],
+  footer [aria-label="Cookie settings"] { display: none !important; }
+
+  /* WhatsApp floating button and cookie banner */
+  [class*="WhatsApp"],
+  [class*="Cookie"],
+  [class*="cookie"] { display: none !important; }
+
+  /* Modals and popovers */
+  [role="dialog"],
+  [role="alertdialog"] { display: none !important; }
+
+  /* Tooltips, dropdowns */
+  [data-radix-popper-content-wrapper] { display: none !important; }
+
+  /* ── Typography ── */
+  h1 { font-size: 20pt !important; margin-bottom: 8pt !important; }
+  h2 { font-size: 16pt !important; margin-bottom: 6pt !important; }
+  h3 { font-size: 13pt !important; margin-bottom: 4pt !important; }
+  h4 { font-size: 11pt !important; }
+
+  /* Muted foreground text — darken for readability */
+  .text-muted-foreground { color: #475569 !important; }
+
+  /* ── Links ── */
+  /* Show full URLs after external links on programme/info pages */
+  main a[href^="http"]::after,
+  main a[href^="https"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #64748b;
+    font-weight: normal;
+    word-break: break-all;
+  }
+  /* Don't expand nav links, buttons acting as links, or short internal links */
+  main a[href^="/"]::after,
+  main button::after,
+  main a[href="#"]::after { content: none !important; }
+
+  /* ── Page-break control ── */
+  /* Never break inside a card, table row, or key section */
+  .rounded-xl,
+  .rounded-lg,
+  .card,
+  tr,
+  figure,
+  blockquote { break-inside: avoid; }
+
+  /* Force page break before major section headings if needed */
+  h2.print-break-before { break-before: page; }
+
+  /* Tables: repeat header row on each page */
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+  tr    { break-inside: avoid; }
+
+  /* ── Colours: strip dark backgrounds for readability ── */
+  /* Dark sidebar backgrounds used in some cards */
+  [class*="bg-slate-900"],
+  [class*="bg-slate-800"],
+  [class*="bg-sidebar"] {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  /* Programme hero banners with gradient backgrounds */
+  [class*="bg-gradient"] {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+
+  /* ── Buttons — collapse them unless they carry important info ── */
+  button:not([class*="print-show"]),
+  [role="button"]:not([class*="print-show"]) {
+    display: none !important;
+  }
+
+  /* Keep text-only badge-like spans */
+  span.rounded-full,
+  span[class*="badge"],
+  span[class*="px-2"] { display: inline !important; }
+
+  /* ── Max width reset ── */
+  .max-w-6xl,
+  .max-w-4xl,
+  .max-w-2xl,
+  .max-w-xl { max-width: 100% !important; }
+
+  /* ── Spacing tightening ── */
+  .space-y-8 > * + * { margin-top: 16pt !important; }
+  .space-y-4 > * + * { margin-top: 8pt !important; }
+
+  /* ── OSCT print header — inject institution name at top of every page ── */
+  #main-content::before {
+    content: "Oxford Skills Center of Technology LTD — www.oxfordskillscenter.co.uk";
+    display: block;
+    font-size: 8pt;
+    color: #64748b;
+    border-bottom: 1pt solid #e2e8f0;
+    padding-bottom: 6pt;
+    margin-bottom: 16pt;
+  }
+
+  /* ── Images ── */
+  img { max-width: 100% !important; break-inside: avoid; }
+  /* Hide decorative background blobs */
+  [class*="blur-"],
+  [class*="pointer-events-none"][class*="absolute"] { display: none !important; }
+}
+
+/* ── Security Paper effect for official letters (guilloché + double border) ── */
+.security-paper {
+  position: relative;
+  background-color: #fdfcf5 !important;
+  background-image:
+    repeating-radial-gradient(circle at 12% 18%, rgba(26,58,92,0.055) 0 1px, transparent 1px 13px),
+    repeating-radial-gradient(circle at 88% 82%, rgba(176,32,64,0.045) 0 1px, transparent 1px 13px),
+    repeating-radial-gradient(circle at 50% 50%, rgba(26,58,92,0.025) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(45deg, rgba(26,58,92,0.03) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-45deg, rgba(176,32,64,0.025) 0 1px, transparent 1px 9px);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.security-paper::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1.5px solid rgba(26,58,92,0.55);
+  box-shadow: inset 0 0 0 2px #fdfcf5, inset 0 0 0 3px rgba(26,58,92,0.35);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 2px;
+}
+.security-paper::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(26,58,92,0.45) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(0deg,  rgba(26,58,92,0.45) 0 4px, transparent 4px 8px);
+  background-size: 100% 1px, 1px 100%;
+  background-position: top left, top left;
+  background-repeat: no-repeat, no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+.security-paper > * { position: relative; z-index: 2; }
+
+/* ============================================================
+   Letter tables — crisp, dark, high-contrast borders.
+   Applies to editor previews, print PDF, and verify page.
+   ============================================================ */
+.letter-safe-zone table,
+.border-wrapper-inner table,
+.verify-letter-root table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  background: transparent !important;
+}
+.letter-safe-zone th,
+.letter-safe-zone td,
+.border-wrapper-inner th,
+.border-wrapper-inner td,
+.verify-letter-root th,
+.verify-letter-root td {
+  border: 1px solid #1a237e !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.letter-safe-zone th,
+.border-wrapper-inner th,
+.verify-letter-root th {
+  background-color: rgba(26, 35, 126, 0.05) !important;
+  font-weight: bold !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}

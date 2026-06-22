@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oxfordskillscenter.co.uk/sitemap.xml
